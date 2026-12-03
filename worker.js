@@ -1,6 +1,11 @@
 export default {
   async fetch(request, env) {
-    // 将请求直接交由静态资源处理，同时保留 env 对象以读取环境变量和绑定
-    return env.ASSETS.fetch(request);
+    if (env.ASSETS) {
+      return env.ASSETS.fetch(request);
+    }
+    return new Response("Worker 运行正常，但尚未绑定静态资源目录 (ASSETS)", {
+      status: 200,
+      headers: { "content-type": "text/plain;charset=UTF-8" },
+    });
   },
 };
