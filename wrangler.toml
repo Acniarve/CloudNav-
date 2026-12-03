@@ -1,9 +1,7 @@
-{
-  "name": "cloudnav",
-  "main": "src/index.js",
-  "compatibility_date": "2026-11-29",
-  "assets": {
-    "directory": "./dist",
-    "binding": "ASSETS"
-  }
-}
+name = "cloudnav"
+main = "worker.js"
+compatibility_date = "2026-11-29"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
